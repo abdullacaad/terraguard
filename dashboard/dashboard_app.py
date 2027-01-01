@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Final
 
 import pandas as pd
@@ -144,7 +144,7 @@ def generate_drift_reports(
     seed: int = DEFAULT_SEED,
 ) -> dict[str, DriftReport]:
     """Build deterministic simulated drift reports keyed by environment."""
-    base_time = datetime(2027, 1, 1, 12, 0, tzinfo=timezone.utc)
+    base_time = datetime(2027, 1, 1, 12, 0, tzinfo=UTC)
     reports: dict[str, DriftReport] = {}
     for offset, env in enumerate(ENVIRONMENTS):
         env_df = resources_df[resources_df["environment"] == env]
@@ -205,8 +205,8 @@ def compute_kpis(
     drift_report: DriftReport,
 ) -> dict[str, int | float | str]:
     """Compute top-level KPI metrics from filtered DataFrames and drift report."""
-    total_resources = int(len(resources_df))
-    total_checks = int(len(policy_df))
+    total_resources = len(resources_df)
+    total_checks = len(policy_df)
     passed_checks = int((policy_df["status"] == "pass").sum()) if total_checks else 0
     open_findings = int((policy_df["status"] == "fail").sum()) if total_checks else 0
     pass_rate = round((passed_checks / total_checks) * 100.0, 1) if total_checks else 0.0

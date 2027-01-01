@@ -2,8 +2,8 @@ import threading
 from urllib.request import urlopen
 
 from worker.main import (
-    InMemoryQueue,
     PROCESSED,
+    InMemoryQueue,
     metrics_server,
     poll_forever,
 )

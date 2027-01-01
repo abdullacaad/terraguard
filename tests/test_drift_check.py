@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Unit tests for scripts.drift_check."""
 
 from __future__ import annotations

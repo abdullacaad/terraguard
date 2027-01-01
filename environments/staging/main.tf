@@ -11,7 +11,6 @@ locals {
 module "network" {
   source = "../../modules/network"
 
-  environment          = var.environment
   name_prefix          = local.name_prefix
   vpc_cidr             = var.vpc_cidr
   availability_zones   = var.availability_zones
@@ -35,7 +34,6 @@ module "app" {
 module "observability" {
   source = "../../modules/observability"
 
-  environment           = var.environment
   name_prefix           = local.name_prefix
   queue_name            = module.app.queue_name
   dlq_name              = module.app.dlq_name

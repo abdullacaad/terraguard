@@ -9,7 +9,7 @@ DASHBOARD_DIR = Path(__file__).resolve().parents[1]
 if str(DASHBOARD_DIR) not in sys.path:
     sys.path.insert(0, str(DASHBOARD_DIR))
 
-from dashboard_app import (  # noqa: E402
+from dashboard_app import (
     ENVIRONMENTS,
     build_resource_type_chart_df,
     compute_kpis,
