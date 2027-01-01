@@ -1,0 +1,13 @@
+# Example remote state for a real AWS account. Nothing here is active.
+# To use it, copy to backend.tf, uncomment, and replace the bucket name with a
+# versioned, encrypted bucket that you created beforehand.
+#
+# terraform {
+#   backend "s3" {
+#     bucket         = "REPLACE-WITH-YOUR-STATE-BUCKET"
+#     key            = "terraguard/staging/terraform.tfstate"
+#     region         = "us-east-1"
+#     encrypt        = true
+#     dynamodb_table = "terraguard-terraform-locks"
+#   }
+# }

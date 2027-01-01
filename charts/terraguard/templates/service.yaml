@@ -1,0 +1,24 @@
+{{- range $component := list "api" "worker" }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "tg.fullname" $ }}-{{ $component }}
+  labels:
+    {{- include "tg.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $component }}
+spec:
+  {{- if eq $component "api" }}
+  type: ClusterIP
+  ports:
+    - name: http
+      port: {{ $.Values.api.servicePort }}
+      targetPort: http
+  {{- else }}
+  # Headless: the worker accepts no traffic; this only gives its pods a DNS name.
+  clusterIP: None
+  {{- end }}
+  selector:
+    {{- include "tg.selector" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $component }}
+{{- end }}

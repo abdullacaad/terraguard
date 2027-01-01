@@ -1,0 +1,18 @@
+# Illustrative production-like settings. Not tested on a real cluster or AWS.
+config:
+  AWS_ENDPOINT_URL: ""  # empty = the key is omitted, so the SDK uses real AWS
+  SQS_QUEUE_URL: ""     # set at install time: --set config.SQS_QUEUE_URL=...
+
+api:
+  autoscaling:
+    minReplicas: 2
+    maxReplicas: 6
+  resources:
+    requests: {cpu: 250m, memory: 256Mi}
+    limits: {cpu: "1", memory: 512Mi}
+
+worker:
+  replicaCount: 2
+
+networkPolicy:
+  egressPorts: [443]

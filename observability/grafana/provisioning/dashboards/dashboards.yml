@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: TerraGuard
+    orgId: 1
+    folder: TerraGuard
+    type: file
+    disableDeletion: true
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

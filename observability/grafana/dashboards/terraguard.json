@@ -1,0 +1,70 @@
+{
+  "id": null,
+  "uid": "terraguard-local",
+  "title": "TerraGuard - Local Runtime",
+  "tags": [
+    "terraguard",
+    "local"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "API request rate",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(terraguard_http_requests_total[5m]))",
+          "legendFormat": "requests/sec"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "API uptime",
+      "type": "stat",
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "terraguard_api_uptime_seconds",
+          "legendFormat": "seconds"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Worker queue depth (SIMULATED fallback only)",
+      "description": "This gauge measures the in-memory fallback queue only. It is not the SQS queue depth.",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "terraguard_worker_queue_depth_simulated",
+          "legendFormat": "simulated items"
+        }
+      ]
+    }
+  ]
+}

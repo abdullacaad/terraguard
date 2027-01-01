@@ -1,0 +1,21 @@
+# Each skip has a reason. Fix new findings rather than adding to this list.
+compact: true
+quiet: true
+skip-path:
+  - \.terraform
+  - \.venv
+download-external-modules: false
+skip-download: true
+skip-check:
+  - CKV_AWS_18 # S3 access logging: needs a second log bucket
+  - CKV_AWS_144 # S3 cross-region replication: out of scope (LocalStack)
+  - CKV_AWS_145 # S3 uses SSE-S3, not a customer-managed KMS key
+  - CKV2_AWS_62 # S3 event notifications: no consumer exists
+  - CKV_AWS_119 # DynamoDB uses the AWS-managed KMS key
+  - CKV_AWS_158 # Log group uses default CloudWatch Logs encryption
+  - CKV_AWS_338 # Short log retention is deliberate outside prod
+  - CKV2_AWS_5 # App security group has no compute to attach to yet
+  - CKV2_AWS_11 # VPC flow logs: not included yet
+  - CKV_K8S_21 # namespace is chosen at install time with `helm -n`
+  - CKV_K8S_43 # images are local builds and are not pushed, so no digest exists
+  - CKV_K8S_15 # pullPolicy Always would break kind/minikube loaded images

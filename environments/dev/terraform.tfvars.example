@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and edit. Never put credentials here.
+environment           = "dev"
+aws_region            = "us-east-1"
+use_localstack        = true
+localstack_endpoint   = "http://localhost:4566"
+vpc_cidr              = "10.10.0.0/16"
+availability_zones    = ["us-east-1a", "us-east-1b"]
+public_subnet_cidrs   = ["10.10.0.0/24", "10.10.1.0/24"]
+private_subnet_cidrs  = ["10.10.10.0/24", "10.10.11.0/24"]
+enable_http_ingress   = false
+bucket_suffix         = "local"
+log_retention_days    = 7
+deletion_protection   = false
+queue_depth_threshold = 100
