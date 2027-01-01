@@ -1,0 +1,3 @@
+# Local checkouts may mark test files executable; CI checkouts do not.
+[lint.per-file-ignores]
+"tests/*.py" = ["EXE002"]
