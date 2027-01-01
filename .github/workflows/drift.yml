@@ -1,0 +1,69 @@
+name: drift
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays 03:00 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  plan-check:
+    name: plan check (${{ matrix.environment }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, staging, prod]
+    services:
+      localstack:
+        # Pinned on purpose: newer LocalStack images require an auth token.
+        image: localstack/localstack:4.14.0
+        ports:
+          - 4566:4566
+    env:
+      # Dummy values that LocalStack accepts. These are not secrets.
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ENDPOINT_URL: http://localhost:4566
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.2"
+          terraform_wrapper: false
+      - name: Drift script smoke test
+        run: |
+          if [ -f scripts/requirements.txt ]; then python -m pip install -r scripts/requirements.txt; fi
+          python scripts/drift_check.py --help
+      - name: Wait for LocalStack
+        run: curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://localhost:4566/_localstack/health
+      - name: Terraform plan against LocalStack
+        shell: bash
+        run: |
+          mkdir -p drift-report
+          report="$PWD/drift-report/${{ matrix.environment }}.txt"
+          {
+            echo "PLAN CHECK ONLY - NOT DRIFT DETECTION"
+            echo "LocalStack is empty and no state is kept, so every resource shows as new."
+            echo "environment=${{ matrix.environment }} commit=${GITHUB_SHA}"
+            echo
+          } > "$report"
+          cd "environments/${{ matrix.environment }}"
+          # CI-only override: swap any remote backend for a throwaway local one.
+          printf 'terraform {\n  backend "local" {}\n}\n' > zz_ci_backend_override.tf
+          terraform init -input=false 2>&1 | tee -a "$report"
+          terraform plan -input=false -no-color -lock=false 2>&1 | tee -a "$report"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: drift-report-${{ matrix.environment }}
+          path: drift-report/
+          if-no-files-found: warn
+          retention-days: 14
