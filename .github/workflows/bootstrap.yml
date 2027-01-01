@@ -12,7 +12,7 @@ jobs:
       - name: Unpack project
         run: |
           unzip -o -q terraguard-upload.zip
-          rm terraguard-upload.zip .github/workflows/bootstrap.yml
+          rm terraguard-upload.zip
           git config user.name "Muhammad Abdullah Saad"
           git config user.email "mabdullahsaadofficial@gmail.com"
           git add -A
